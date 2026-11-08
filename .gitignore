@@ -1,4 +1,23 @@
 .env
+
+# Terraform working directory and state (state can contain secrets)
 **/.terraform/*
 *.tfstate
 *.tfstate.*
+
+# Plan files and crash logs
+*.tfplan
+crash.log
+crash.*.log
+
+# Variable files may contain secrets: commit only terraform.tfvars.example
+*.tfvars
+*.tfvars.json
+
+# Local overrides and CLI configuration
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
