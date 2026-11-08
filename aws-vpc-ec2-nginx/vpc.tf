@@ -1,13 +1,11 @@
-# Resources section for creating a VPC, subnets, internet gateway, and route table
-
 resource "aws_vpc" "my_colony" {
-  cidr_block = "10.0.0.0/16" # useable range for IP addresses is 10.0.0.0 - 10.0.255.255
+  cidr_block = var.vpc_cidr # default 10.0.0.0/16: usable range 10.0.0.0 - 10.0.255.255
 
   tags = {
-    Name = "Apni-Housing-Society"
+    Name = "Apni_Housing_Society"
   }
 
-  enable_dns_hostnames = true # Phonebook service on karne ke liye
+  enable_dns_hostnames = true # Gives instances in the VPC DNS hostnames
   enable_dns_support   = true
 }
 
@@ -15,27 +13,27 @@ resource "aws_internet_gateway" "my_colony_igw" {
   vpc_id = aws_vpc.my_colony.id
 
   tags = {
-    Name = "Apni-Housing-Society-IGW"
+    Name = "Apni_Housing_Society_IGW"
   }
 }
 
-resource "aws_subnet" "public-market" {
+resource "aws_subnet" "public_market" {
   vpc_id            = aws_vpc.my_colony.id
-  cidr_block        = "10.0.1.0/24" # useable range for IP addresses is 23.0.1.0 - 23.0.1.255
+  cidr_block        = var.public_subnet_cidr # default 10.0.1.0/24: usable range 10.0.1.0 - 10.0.1.255
   availability_zone = "${var.region}a"
 
   tags = {
-    Name = "Public-Market-Subnet"
+    Name = "Public_Market_Subnet"
   }
 }
 
 resource "aws_subnet" "private_residence" {
   vpc_id            = aws_vpc.my_colony.id
-  cidr_block        = "10.0.2.0/24" # useable range for IP addresses is 23.0.2.0 - 23.0.2.255
+  cidr_block        = var.private_subnet_cidr # default 10.0.2.0/24: usable range 10.0.2.0 - 10.0.2.255
   availability_zone = "${var.region}b"
 
   tags = {
-    Name = "Private-VIP-Subnet"
+    Name = "Private_VIP_Subnet"
   }
 }
 
@@ -47,11 +45,11 @@ resource "aws_route_table" "my_colony_rt" {
     gateway_id = aws_internet_gateway.my_colony_igw.id
   }
   tags = {
-    Name = "Public-Road-Signboard"
+    Name = "Public_Road_Signboard"
   }
 }
 
-resource "aws_route_table_association" "public-market-association" {
-  subnet_id      = aws_subnet.public-market.id
+resource "aws_route_table_association" "public_market_association" {
+  subnet_id      = aws_subnet.public_market.id
   route_table_id = aws_route_table.my_colony_rt.id
 }

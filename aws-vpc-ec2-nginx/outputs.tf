@@ -1,13 +1,11 @@
-# Outputs section
-
 output "vpc_id" {
-  description = "Aap ki nai housing society ki ID"
+  description = "VPC ID"
   value       = aws_vpc.my_colony.id
 }
 
 output "public_subnet_id" {
   description = "Public subnet ID"
-  value       = aws_subnet.public-market.id
+  value       = aws_subnet.public_market.id
 }
 
 output "private_subnet_id" {
@@ -17,10 +15,10 @@ output "private_subnet_id" {
 
 output "instance_public_ip" {
   description = "Public IP address of the EC2 instance"
-  value       = aws_instance.nginx-server.public_ip
+  value       = aws_instance.nginx_server.public_ip
 }
 
 output "instance_url" {
   description = "URL to access the Nginx server"
-  value       = "http://${aws_instance.nginx-server.public_ip}"
+  value       = "http://${aws_instance.nginx_server.public_ip}"
 }
