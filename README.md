@@ -1,6 +1,9 @@
 # Terraform Resources
 
-Terraform templates for provisioning AWS infrastructure as code, built while learning Terraform and AWS.
+### Check out the client's job description here: https://www.upwork.com/jobs/~022110673533973398794
+<img width="1920" height="963" alt="image" src="https://github.com/user-attachments/assets/ce6a17e4-c334-4a5d-b669-c51fa8e64991" />   
+    
+These are some Terraform templates for provisioning AWS infrastructure as code, built while learning Terraform and AWS.
 
 ## Projects
 
